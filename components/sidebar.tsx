@@ -77,6 +77,8 @@ declare global {
 			getPathForFile?: (file: File) => string;
 			/** Choose one original directory path, without reading its contents. */
 			chooseAttachmentFolder?: () => Promise<string | null>;
+			/** Save the clipboard image as a PNG and return its path (null if none). */
+			saveClipboardImage?: () => Promise<string | null>;
 			/** Open only the app-owned community plugins directory. */
 			openPluginsFolder?: () => Promise<void>;
 			/** External Next desktop-dev uses the server's web connections. */

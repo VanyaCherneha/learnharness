@@ -447,6 +447,18 @@ test("plaintext paste ignores HTML and copy/cut use full token source in either 
 	assert.equal(readPathInput(f.root), f.value);
 });
 
+test("desktop image paste saves the clipboard image and inserts its path", async () => {
+	const f = await fixture("a");
+	f.select(1);
+	(window as any).lh = { saveClipboardImage: async () => "/pasted/shot.png" };
+	try {
+		const paste = await f.event("paste", { clipboardData: { types: ["Files"], getData: () => "" } });
+		assert.equal(paste.defaultPrevented, true);
+		await act(async () => { await Promise.resolve(); });
+		assert.equal(f.value, "a `/pasted/shot.png`");
+	} finally { delete (window as any).lh; }
+});
+
 test("image/file-only paste prevents native insertion without deleting selected text or chips", async () => {
 	const source = "plain `/course/notes.pdf` end";
 	const f = await fixture(source);
